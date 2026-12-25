@@ -1,0 +1,40 @@
+{
+  "id": "mathe-rechnen",
+  "title": "Rechnen",
+  "version": 1,
+  "order": 1,
+  "color": "lilac",
+  "icon": "math",
+  "cards": [
+    {
+      "id": "mathe-v1-9",
+      "front": "Was ist die Quadratwurzel aus 144?",
+      "back": "12",
+      "legacy": true
+    },
+    {
+      "id": "mathe-v1-10",
+      "front": "Wie viel sind 15 % von 80?",
+      "back": "12",
+      "legacy": true
+    },
+    {
+      "id": "mathe-v1-6",
+      "front": "Wie lautet die erste binomische Formel?",
+      "back": "(a + b)² = a² + 2ab + b²",
+      "legacy": true
+    },
+    {
+      "id": "mathe-v1-7",
+      "front": "Wie lautet die zweite binomische Formel?",
+      "back": "(a − b)² = a² − 2ab + b²",
+      "legacy": true
+    },
+    {
+      "id": "mathe-v1-8",
+      "front": "Wie lautet die dritte binomische Formel?",
+      "back": "(a + b)(a − b) = a² − b²",
+      "legacy": true
+    }
+  ]
+}

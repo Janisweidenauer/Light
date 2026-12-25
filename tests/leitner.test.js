@@ -1,8 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { calendarDay, newCard, dueCards, review, shuffledIds } from '../site/leitner.js'
-import { parseData } from '../site/data.js'
-import { starterDecks } from '../site/examples.js'
+import { parseData, serialize, starterData } from '../site/data.js'
 
 process.env.TZ = 'Europe/Berlin'
 const day = new Date(2026, 11, 25, 23, 55)
@@ -46,8 +45,8 @@ test('calendar math handles leap years and both daylight-saving transitions', ()
 })
 
 test('the example decks survive a backup round trip with distinct cards', () => {
-  const data = { version: 1, decks: starterDecks() }
-  assert.deepEqual(parseData(JSON.stringify(data)), data)
+  const data = starterData()
+  assert.deepEqual(parseData(serialize(data)), data)
   for (const deck of data.decks) {
     assert.equal(new Set(deck.cards.map(card => card.front)).size, deck.cards.length)
   }
@@ -55,7 +54,7 @@ test('the example decks survive a backup round trip with distinct cards', () => 
 })
 
 test('malformed files, unsafe identifiers, duplicates and invalid schedules are rejected', () => {
-  const deck = starterDecks()[0]
+  const deck = { ...starterData().decks[0], cards: [sample] }
   const read = item => parseData(JSON.stringify({ version: 1, decks: [item] }))
   for (const invalid of [{ color: '__proto__' }, { icon: 'constructor' }, { id: '"><x>' },
     { cards: [sample, sample] }, { name: ' ' }, { name: null }]) {

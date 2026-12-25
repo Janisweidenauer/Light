@@ -338,8 +338,8 @@ input:focus-visible, textarea:focus-visible { outline: 1.5px solid var(--ink); o
   padding: 20px 0;
   color: #242323;
 }
-.compartments div, .intervals div { display: grid; text-align: center; gap: 5px }
-.compartments div + div, .intervals div + div { border-left: 1px solid #2222 }
+.intervals div { display: grid; text-align: center; gap: 5px }
+.intervals div + div { border-left: 1px solid #2222 }
 .compartments span, .intervals span { font-size: 14px; opacity: .8 }
 .compartments strong { font-size: 24px; font-weight: 630 }
 .intervals { background: var(--subtle); padding: 14px 0; color: var(--ink) }
@@ -525,7 +525,6 @@ progress::-moz-progress-bar { background: var(--accent) }
 }
 .course-filter:hover { box-shadow: inset 0 0 0 1px var(--line) }
 .course-filter span { overflow-wrap: anywhere }
-.verb-fields:not([hidden]) { display: grid; gap: 18px }
 select {
   display: block;
   width: 100%;
@@ -542,7 +541,6 @@ select {
   text-overflow: ellipsis;
 }
 label select { margin-top: 7px }
-.verb-fields label { min-width: 0 }
 .filter-count { font-size: 14px; text-align: center }
 .btn:disabled { opacity: .6; cursor: default }
 .verb-face, .grammar-face { width: 100%; margin: auto; padding: 18px 0; overflow-wrap: anywhere }
@@ -584,4 +582,114 @@ label select { margin-top: 7px }
   .translation, .grammar-face .prompt { font-size: 15px }
   .paradigm td, .paradigm th { padding: 8px 6px }
   .paradigm td { font-size: 15px }
+}
+
+/* The first level holds topics. A row inside a topic opens one Leitner box. */
+.topic-view { max-width: 700px; margin: -35px auto 0 }
+.topic-view .title-row { margin: 20px 0 30px }
+.topic-view .title-row h1, .manage h1 { min-width: 0 }
+.box-list { display: grid; gap: 14px }
+.box-row {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding-right: 12px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: border-color .16s, transform .16s;
+}
+.box-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 20px;
+  padding: 23px 15px 23px 24px;
+  border-radius: 20px;
+}
+.box-open > svg, .box-row .icon-btn { color: var(--muted) }
+.box-symbol {
+  width: 58px;
+  height: 54px;
+  background: var(--front);
+  color: var(--tint);
+  border-radius: 12px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-shadow: 0 -3px 0 -1px var(--surface), 0 -6px 0 -2px var(--back);
+  margin-top: 4px;
+}
+.box-main { flex: 1; min-width: 0; display: grid; gap: 5px }
+.box-main strong { font-size: 22px; font-weight: 640; letter-spacing: -.035em; overflow-wrap: anywhere }
+.box-main > span { font-size: 15px; font-weight: 430; line-height: 1.4; color: var(--muted) }
+@media (hover: hover) {
+  .box-row:has(.box-open:hover) { border-color: var(--back); transform: translateY(-2px) }
+  .box-open:hover > svg { color: var(--ink) }
+}
+.back { min-width: 0; max-width: 100%; justify-content: flex-start }
+.study-nav { gap: 14px }
+.back span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.tag { display: inline-flex; gap: 9px; align-items: center }
+.steps { display: inline-flex; align-items: center; gap: 3px }
+.steps i { width: 5px; height: 11px; border-radius: 2px; background: currentColor; opacity: .21 }
+.steps .active { opacity: 1; height: 15px }
+.past-face { margin: auto; width: 100%; padding: 20px 0 34px; overflow-wrap: anywhere }
+.past-face .tense { color: var(--muted); font-size: 16px; font-weight: 480 }
+.past-face .base { font-size: clamp(32px, 4vw, 42px); font-weight: 660; letter-spacing: -.04em; line-height: 1.25; margin-top: 10px }
+.past-face .base:has(strong) { font-size: clamp(24px, 3vw, 34px); font-weight: 480 }
+.past-face .base span { color: var(--muted); font-weight: 380; margin-inline: 3px }
+.past-face .base strong { font-weight: 670 }
+.past-face .example { padding-top: 18px; border-top: 1px solid var(--line); text-wrap: balance }
+.form-note { font-size: 14px; margin-top: 14px; color: var(--muted); text-wrap: balance }
+.compartments { padding: 8px; gap: 2px }
+.compartments button { color: inherit; display: grid; gap: 3px; padding: 10px 0; border-radius: 11px }
+.compartments button:hover { background: #ffffff51 }
+.compartments [aria-pressed=true] { background: #ffffffbf }
+.reserve-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0 18px }
+.reserve { font-size: 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px }
+.reserve strong { font-weight: 650 }
+.reserve[aria-pressed=true] { background: var(--front); color: var(--tint); border-color: transparent }
+.search {
+  background: var(--surface); padding: 12px 15px;
+  width: 100%; border: 1px solid var(--line); border-radius: 13px;
+  font: inherit; color: var(--ink); font-size: 16px;
+}
+.search::placeholder { color: var(--muted) }
+.list-count { margin: 18px 0 12px }
+@media (max-width: 850px) {
+  .topic-view { margin-top: -22px }
+}
+@media (max-width: 630px) {
+  .topic-view .title-row { margin: 14px 0 25px }
+  .box-row { padding-right: 4px; border-radius: 17px }
+  .box-open { gap: 14px; padding: 18px 6px 18px 16px }
+  .box-symbol { width: 44px; height: 43px; border-radius: 10px }
+  .box-symbol svg { width: 22px; height: 22px }
+  .box-main strong { font-size: 19px }
+  .box-main > span { font-size: 13px }
+  .past-face { padding: 17px 0 }
+  .past-face .tense { font-size: 14px }
+  .past-face .example { padding-top: 13px; margin-top: 13px }
+  .compartments span { font-size: 12px }
+  .compartments strong { font-size: 20px }
+  .answers { gap: 8px }
+}
+@media (max-width: 400px) {
+  .box-open > svg { display: none }
+  .box-open { padding-right: 0; gap: 11px }
+  .reserve-row .link, .reserve { font-size: 12px; gap: 5px }
+  .reserve { padding-inline: 8px }
+  .compartments { padding: 5px }
+  .answers .btn { font-size: 14px }
+}
+@media (max-width: 350px) {
+  .answers .btn { padding-inline: 7px; font-size: 12px; gap: 4px }
+  .box-symbol { width: 38px; height: 37px }
+  .box-open { padding-left: 12px }
+  .box-main > span { font-size: 12px }
+  .topic-view .title-row > .btn { padding-inline: 9px; font-size: 12px }
 }

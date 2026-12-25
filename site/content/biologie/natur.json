@@ -1,0 +1,46 @@
+{
+  "id": "bio-natur",
+  "title": "Pflanzen & Tiere",
+  "version": 1,
+  "order": 1,
+  "color": "mint",
+  "icon": "leaf",
+  "cards": [
+    {
+      "id": "bio-v1-14",
+      "front": "Wie nennt man Tiere, die sich ausschließlich von Pflanzen ernähren?",
+      "back": "Pflanzenfresser (Herbivoren)",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-6",
+      "front": "Welche Zellorganellen bilden bei der Zellatmung den Großteil des ATP?",
+      "back": "Die Mitochondrien",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-2",
+      "front": "Welcher Farbstoff macht Blätter grün?",
+      "back": "Chlorophyll",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-9",
+      "front": "Welches Gas setzen Pflanzen bei der Fotosynthese frei?",
+      "back": "Sauerstoff (O₂)",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-10",
+      "front": "Was transportiert Hämoglobin im Blut vor allem?",
+      "back": "Sauerstoff",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-13",
+      "front": "Was ist ein Ökosystem?",
+      "back": "Die Lebensgemeinschaft von Organismen und ihr Lebensraum mit allen Wechselwirkungen.",
+      "legacy": true
+    }
+  ]
+}

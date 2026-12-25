@@ -1,0 +1,58 @@
+{
+  "id": "hist-neuzeit",
+  "title": "Neuzeit",
+  "version": 1,
+  "order": 1,
+  "color": "peach",
+  "icon": "book",
+  "cards": [
+    {
+      "id": "hist-v1-1",
+      "front": "Wann fiel die Berliner Mauer?",
+      "back": "Am 9. November 1989",
+      "legacy": true
+    },
+    {
+      "id": "hist-v1-2",
+      "front": "Wann wurde Deutschland wiedervereinigt?",
+      "back": "Am 3. Oktober 1990",
+      "legacy": true
+    },
+    {
+      "id": "hist-v1-4",
+      "front": "Wer war der erste Bundeskanzler der Bundesrepublik Deutschland?",
+      "back": "Konrad Adenauer",
+      "legacy": true
+    },
+    {
+      "id": "hist-v1-5",
+      "front": "Wann begann der Erste Weltkrieg?",
+      "back": "1914",
+      "legacy": true
+    },
+    {
+      "id": "hist-v1-6",
+      "front": "Wann endete der Zweite Weltkrieg in Europa?",
+      "back": "Am 8. Mai 1945",
+      "legacy": true
+    },
+    {
+      "id": "hist-v1-3",
+      "front": "In welchem Jahr begann die Französische Revolution?",
+      "back": "1789",
+      "legacy": true
+    },
+    {
+      "id": "hist-v1-12",
+      "front": "Wann wurde die amerikanische Unabhängigkeitserklärung verabschiedet?",
+      "back": "Am 4. Juli 1776",
+      "legacy": true
+    },
+    {
+      "id": "hist-v1-8",
+      "front": "Welcher Frieden beendete 1648 den Dreißigjährigen Krieg?",
+      "back": "Der Westfälische Frieden",
+      "legacy": true
+    }
+  ]
+}

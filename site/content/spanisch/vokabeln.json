@@ -1,0 +1,118 @@
+{
+  "id": "es-vokabeln",
+  "title": "Vokabeln",
+  "version": 1,
+  "order": 2,
+  "color": "sky",
+  "icon": "cards",
+  "cards": [
+    {
+      "id": "es-v1-1",
+      "front": "Guten Morgen!",
+      "back": "¡Buenos días!",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-3",
+      "front": "Vielen Dank!",
+      "back": "¡Muchas gracias!",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-4",
+      "front": "Bis morgen!",
+      "back": "¡Hasta mañana!",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-2",
+      "front": "Wie geht es dir?",
+      "back": "¿Cómo estás?",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-5",
+      "front": "Wie heißt du?",
+      "back": "¿Cómo te llamas?",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-11",
+      "front": "das Buch",
+      "back": "el libro",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-12",
+      "front": "das Wasser",
+      "back": "el agua",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-6",
+      "front": "der Schlüssel",
+      "back": "la llave",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-7",
+      "front": "das Fenster",
+      "back": "la ventana",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-9",
+      "front": "die Straße",
+      "back": "la calle",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-8",
+      "front": "der Bahnhof",
+      "back": "la estación de tren",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-10",
+      "front": "das Frühstück",
+      "back": "el desayuno",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-13",
+      "front": "Wie viel kostet das?",
+      "back": "¿Cuánto cuesta?",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-14",
+      "front": "Wo ist der Strand?",
+      "back": "¿Dónde está la playa?",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-15",
+      "front": "Ich habe Hunger.",
+      "back": "Tengo hambre.",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-16",
+      "front": "Ein Glas Wasser, bitte.",
+      "back": "Un vaso de agua, por favor.",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-17",
+      "front": "Ich verstehe nicht.",
+      "back": "No entiendo.",
+      "legacy": true
+    },
+    {
+      "id": "es-v1-18",
+      "front": "Wie spät ist es?",
+      "back": "¿Qué hora es?",
+      "legacy": true
+    }
+  ]
+}

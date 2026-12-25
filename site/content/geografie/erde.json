@@ -1,0 +1,58 @@
+{
+  "id": "geo-erde",
+  "title": "Erde & Natur",
+  "version": 1,
+  "order": 2,
+  "color": "mint",
+  "icon": "globe",
+  "cards": [
+    {
+      "id": "geo-v1-2",
+      "front": "Welcher ist der größte Ozean der Erde?",
+      "back": "Der Pazifik",
+      "legacy": true
+    },
+    {
+      "id": "geo-v1-11",
+      "front": "Wie heißt der größte Kontinent?",
+      "back": "Asien",
+      "legacy": true
+    },
+    {
+      "id": "geo-v1-5",
+      "front": "Welcher Fluss fließt durch Paris?",
+      "back": "Die Seine",
+      "legacy": true
+    },
+    {
+      "id": "geo-v1-4",
+      "front": "Wie heißt der höchste Berg Afrikas?",
+      "back": "Der Kilimandscharo",
+      "legacy": true
+    },
+    {
+      "id": "geo-v1-9",
+      "front": "In welchem Land liegt Kyoto?",
+      "back": "In Japan",
+      "legacy": true
+    },
+    {
+      "id": "geo-v1-7",
+      "front": "Welches Gebirge verläuft entlang der Westküste Südamerikas?",
+      "back": "Die Anden",
+      "legacy": true
+    },
+    {
+      "id": "geo-v1-8",
+      "front": "Welches Meer liegt zwischen Europa und Afrika?",
+      "back": "Das Mittelmeer",
+      "legacy": true
+    },
+    {
+      "id": "geo-v1-12",
+      "front": "Welcher Breitengrad trennt Nord- und Südhalbkugel?",
+      "back": "Der Äquator (0°)",
+      "legacy": true
+    }
+  ]
+}

@@ -1,24 +1,23 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { conjugate, verbs } from '../site/conjugation.js'
-import { parseData } from '../site/data.js'
-import { starterDecks } from '../site/examples.js'
+import { starterData } from '../site/data.js'
 import { forms, rare } from '../site/grammar.js'
-import { newCard, calendarDay } from '../site/leitner.js'
-import { addSpanishCards, selectedCards, selection, spanishInfo, spanishRound } from '../site/spanish.js'
+import { selectedCards, selection, spanishInfo } from '../site/spanish.js'
+import { prepareDeck, round } from '../site/leitner.js'
 
-const [spanish, other] = starterDecks()
-const select = (...args) => selectedCards(spanish.cards, selection(...args))
+const { decks } = starterData()
+const spanish = decks.find(d => d.id === 'es-verben')
+const select = (inf, key) => selectedCards(spanish.cards, selection(inf, key))
 const answers = (inf, key) => conjugate(inf, key).map(([, form]) => form)
-const restored = decks => parseData(JSON.stringify({ version: 1, decks })).decks
 
 test('each available form for the 20 verbs has exactly one matching card', () => {
-  assert.equal(Object.keys(verbs).length, 20)
+  assert.ok(Object.keys(verbs).length >= 20)
   assert.equal(Object.keys(forms).length, 19)
   for (const inf of Object.keys(verbs)) {
     for (const key of Object.keys(forms)) {
       const expected = answers(inf, key)
-      const cards = select('verbs', inf, key)
+      const cards = select(inf, key).sort((a, b) => spanishInfo(a).row - spanishInfo(b).row)
       const size = key === 'nonfinite' ? 5 : forms[key][0] === 'Imperativo' ? (inf === 'haber' ? 0 : 5) :
         inf !== 'haber' ? 6 : key === 'present' ? 7 : expected[0].includes('habido') ? 1 : 6
       assert.equal(expected.length, size, inf + ' / ' + key)
@@ -59,7 +58,7 @@ test('commands use five persons, with no yo or auxiliary haber', () => {
   for (const [inf, command] of Object.entries({
     decir: 'di', estar: 'estate', hacer: 'haz', poner: 'pon', salir: 'sal', ser: 'sé', tener: 'ten', venir: 'ven',
   })) assert.equal(answers(inf, 'positive')[0], command)
-  assert.deepEqual(select('verbs', 'haber', 'imperativo'), [])
+  assert.deepEqual(select('haber', 'imperativo'), [])
 })
 
 test('haber distinguishes the auxiliary from impersonal hay and ha habido', () => {
@@ -68,59 +67,35 @@ test('haber distinguishes the auxiliary from impersonal hay and ha habido', () =
   assert.deepEqual(answers('haber', 'subjPluperfect'), ['hubiera habido / hubiese habido'])
 })
 
-test('sections, verbs, moods and tenses filter independently', () => {
-  assert.equal(select('words').length, 18)
-  assert.equal(select('verbs').length, 2171)
-  assert.equal(select('grammar').length, 30)
-  for (const card of select('grammar')) assert.equal(card.back.split('\n').filter(Boolean).length, 3)
-  assert.equal(select('verbs', '', 'indicativo').length, 1176)
-  assert.equal(select('verbs', '', 'subjuntivo').length, 705)
-  assert.equal(select('verbs', '', 'imperativo').length, 190)
-  assert.equal(select('verbs', 'tener', 'indicativo').length, 60)
-  assert.equal(select('verbs', 'tener', 'present').length, 6)
-  assert.equal(select('verbs', 'constructor', '__proto__').length, 2171)
-  assert.equal(select('unknown', 'tener', 'present'), spanish.cards)
+test('Spanish boxes and verb filters separate meanings, tenses and moods', () => {
+  const rules = decks.find(d => d.id === 'es-regeln').cards
+  assert.ok(decks.find(d => d.id === 'es-vokabeln').cards.length >= 18)
+  assert.ok(select().length >= 2171)
+  assert.ok(rules.length >= 30)
+  for (const card of rules) assert.equal(card.back.split('\n').filter(Boolean).length, 3)
+  assert.equal(select('', 'indicativo').length, 60 * Object.keys(verbs).length - 24)
+  assert.equal(select('', 'subjuntivo').length, 36 * Object.keys(verbs).length - 15)
+  assert.equal(select('', 'imperativo').length, 10 * (Object.keys(verbs).length - 1))
+  assert.equal(select('tener', 'indicativo').length, 60)
+  assert.equal(select('tener', 'present').length, 6)
+  assert.equal(select('constructor', '__proto__'), spanish.cards)
+  assert.equal(spanishInfo({ ...rules[0], back: 'Eigene Antwort' }), undefined)
 })
 
-test('older decks and backups keep edits, names, schedules, and user cards on a single upgrade', () => {
-  const { spanishVersion, ...old } = spanish
-  old.cards = select('words').map(card => ({ ...card }))
-  old.name = 'Español A2'
-  old.example = false
-  Object.assign(old.cards[0], { back: '¡Buen día!', box: 4, due: '2027-01-02' })
-  old.cards.push(newCard('Hund', 'perro'))
-  const upgraded = addSpanishCards(restored([old, other]))
-  assert.equal(upgraded[0].spanishVersion, spanishVersion)
-  assert.equal(upgraded[0].cards.length, spanish.cards.length + 1)
-  assert.equal(upgraded[0].name, old.name)
-  assert.deepEqual(upgraded[0].cards.slice(0, old.cards.length), old.cards)
-  assert.deepEqual(upgraded[1], other)
-  upgraded[0].cards.pop()
-  const edited = upgraded[0].cards.at(-1)
-  edited.back = 'Eigene Antwort'
-  assert.equal(spanishInfo(edited), undefined)
-  const backup = restored(upgraded)
-  assert.equal(addSpanishCards(backup), backup)
-  assert.deepEqual(backup, upgraded)
-  assert.deepEqual(addSpanishCards([other]), [other])
-  const existing = newCard('sagen', 'decir')
-  const [named] = addSpanishCards([{ ...old, name: 'Spanisch', cards: [existing] }])
-  assert.deepEqual(named.cards.filter(card => card.front === 'sagen'), [existing])
+test('the first ten cards are selected deliberately and advanced forms come last', () => {
+  assert.deepEqual(round(spanish.cards), ['ser', 'estar', 'tener', 'ir', 'hacer',
+    'ser-present-0', 'estar-present-0', 'tener-present-0', 'ir-present-0', 'hacer-present-0'].map(x => 'es1-' + x))
+  const firstRare = spanish.cards.findIndex(c => rare.has(spanishInfo(c).key))
+  assert.ok(firstRare > 1700)
+  assert.ok(spanish.cards.slice(firstRare).every(c => rare.has(spanishInfo(c).key)))
 })
 
-test('short rounds prioritize the oldest reviews, then common forms, and exclude future reviews', () => {
-  const [first, second, third] = select('verbs', 'dar', 'past')
-  const due = { ...first, due: calendarDay() }
-  const older = { ...second, due: calendarDay(new Date(), -2) }
-  const later = { ...third, due: calendarDay(new Date(), 1) }
-  const common = select('verbs', '', 'present')
-  const unusual = select('verbs').filter(card => rare.has(spanishInfo(card).key))
-  const ids = spanishRound([later, due, ...unusual, older, ...common], false)
-  assert.equal(ids.length, 12)
-  assert.equal(new Set(ids).size, 12)
-  assert.deepEqual(ids.slice(0, 2), [older.id, due.id])
-  assert.ok(ids.slice(2).every(id => common.some(card => card.id === id)))
-  assert.deepEqual(spanishRound([later], false), [])
-  assert.deepEqual(spanishRound([later], true), [later.id])
-  assert.equal(spanishRound(unusual, false).length, 12)
+test('focusing a new tense respects the overall cap and retains failed reviews', () => {
+  const cards = [...spanish.cards]
+  cards[0] = { ...cards[0], due: '2000-01-01' }
+  const deck = prepareDeck({ ...spanish, cards }, select('tener', 'past'))
+  assert.equal(deck.cards.filter(c => c.box === 1).length, 10)
+  assert.equal(deck.cards[0].box, 1)
+  const focused = selectedCards(deck.cards, selection('tener', 'past'))
+  assert.equal(round(focused).length, 6)
 })

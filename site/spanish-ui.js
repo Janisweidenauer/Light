@@ -1,8 +1,9 @@
 import { icon } from './icons.js'
-import { dueCards } from './leitner.js'
+import { dueCards, prepareDeck } from './leitner.js'
 import { verbs, conjugate } from './conjugation.js'
 import { forms, formTitle, rare } from './grammar.js'
-import { sections, moods, selection, selectedCards, spanishInfo, roundSize } from './spanish.js'
+import { moods, selection, selectedCards, spanishInfo } from './spanish.js'
+import { countLabel, dueLabel } from './card-ui.js'
 
 function option(key, label, active) {
   return `<option value="${key}" ${key === active ? 'selected' : ''}>${label}</option>`
@@ -14,13 +15,6 @@ function shortTitle(key) {
   if (title.length < 26 && !rare.has(key)) return title
   return title.replace('Indicativo', 'Ind.').replace('Subjuntivo', 'Subj.')
     .replace('Pretérito ', '') + (rare.has(key) ? ' (selten)' : '')
-}
-
-export function spanishStatus(due) {
-  const fresh = due.filter(card => card.due === null).length
-  const reviews = due.length - fresh
-  return [reviews && reviews.toLocaleString('de-DE') + ' fällig', fresh && fresh.toLocaleString('de-DE') + ' neu']
-    .filter(Boolean).join(' · ')
 }
 
 function tenseOptions(active, inf, includeGroups) {
@@ -36,52 +30,41 @@ function tenseOptions(active, inf, includeGroups) {
 }
 
 export function filterButton(deck, filter) {
-  if (!deck.spanishVersion) return ''
-  const { section, inf, key } = filter
-  const label = section === 'all' ? 'Lernstoff wählen' : section === 'verbs' ?
-    [inf || 'Alle Verben', key && (moods[key] || formTitle(key))].filter(Boolean).join(' · ') :
-    sections[section]
+  if (deck.id !== 'es-verben') return ''
+  const { inf, key } = filter
+  const label = !inf && !key ? 'Verb & Zeit wählen' :
+    [inf || 'Alle Verben', key && (moods[key] || formTitle(key))].filter(Boolean).join(' · ')
   return `<button class="course-filter" data-act="filter" data-id="${deck.id}" aria-haspopup="dialog">
     ${icon('language', 18)}<span>${label}</span>${icon('down', 15)}</button>`
 }
 
-// The only values inserted in the lesson controls come from the fixed catalog.
 export function filterDialog(showDialog, deck, filter, managing, apply) {
-  const { section, inf, key } = filter
+  const { inf, key } = filter
   const names = Object.keys(verbs).sort()
-  showDialog('Lernstoff wählen', `
-    <label>Bereich<select name="section">
-      ${Object.entries(sections).map(([id, name]) =>
-        option(id, id === 'verbs' ? 'Verben & Konjugationen' : name, section)).join('')}
+  showDialog('Verb & Zeit wählen', `
+    <label>Verb<select name="inf">
+      ${option('', 'Alle Verben', inf)}
+      ${names.map(name => option(name, name + ' · ' + verbs[name].meaning, inf)).join('')}
     </select></label>
-    <div class="verb-fields">
-      <label>Verb<select name="inf">
-        ${option('', 'Alle Verben', inf)}
-        ${names.map(name => option(name, name + ' · ' + verbs[name].meaning, inf)).join('')}
-      </select></label>
-      <label>Zeit oder Modus<select name="key"></select></label>
-    </div>
+    <label>Zeit oder Modus<select name="key"></select></label>
     <p class="filter-count" aria-live="polite"></p>
     <button class="btn primary" type="submit"></button>`, () => {
-    const chosen = read()
-    const cards = selectedCards(deck.cards, chosen)
-    if (cards.length) apply(chosen, !dueCards(cards).length)
+    if (action.disabled) return
+    apply(read())
   })
   const form = document.querySelector('#modal form')
   const fields = form.elements
-  const read = () => selection(fields.section.value, fields.inf.value, fields.key.value)
+  const action = form.querySelector('[type=submit]')
+  const read = () => selection(fields.inf.value, fields.key.value)
   function refresh(tense) {
-    form.querySelector('.verb-fields').hidden = fields.section.value !== 'verbs'
     fields.key.innerHTML = option('', 'Alle Formen', tense) + tenseOptions(tense, fields.inf.value, true)
-    const cards = selectedCards(deck.cards, read())
+    const preferred = selectedCards(deck.cards, read())
+    const cards = selectedCards(prepareDeck(deck, preferred).cards, read())
     const due = dueCards(cards)
-    const action = form.querySelector('[type=submit]')
     action.disabled = !cards.length
-    const n = Math.min(due.length || cards.length, roundSize)
-    action.textContent = managing ? 'Anzeigen' : due.length ? 'Lernen' : 'Frei üben'
+    action.textContent = managing ? 'Anzeigen' : due.length ? 'Lernen' : 'Auswahl öffnen'
     form.querySelector('.filter-count').textContent = !cards.length ? 'Keine passenden Karten.' :
-      (due.length ? spanishStatus(due) : 'Heute nichts mehr fällig') +
-      (!managing && n < (due.length || cards.length) ? ` · ${n} pro Runde` : '')
+      managing ? countLabel(cards.length) : dueLabel(due) || 'Heute keine Karten fällig'
   }
   form.onchange = () => refresh(fields.key.value)
   refresh(key)

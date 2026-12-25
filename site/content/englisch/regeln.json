@@ -1,0 +1,72 @@
+{
+  "id": "en-regeln",
+  "title": "Regeln",
+  "version": 1,
+  "order": 3,
+  "color": "mint",
+  "icon": "book",
+  "kind": "english-rules",
+  "subtitle": "Simple Past",
+  "cards": [
+    {
+      "id": "en-rule-1",
+      "front": "Wann benutzt du das Simple Past?",
+      "back": "Für abgeschlossene Ereignisse in der Vergangenheit.\nWe met yesterday.\nWir trafen uns gestern."
+    },
+    {
+      "id": "en-rule-2",
+      "front": "Wie wird bei regelmäßigen Verben das Simple Past gebildet?",
+      "back": "Meist mit der Endung -ed.\nWe played cards.\nWir spielten Karten."
+    },
+    {
+      "id": "en-rule-3",
+      "front": "Wie lernst du unregelmäßige Formen?",
+      "back": "Lerne die Grundform zusammen mit der Vergangenheitsform, etwa go → went.\nI went home.\nIch ging nach Hause."
+    },
+    {
+      "id": "en-rule-4",
+      "front": "Wann steht was und wann were?",
+      "back": "I, he, she, it → was. You, we, they → were.\nI was late. They were early.\nIch war spät dran. Sie waren früh da."
+    },
+    {
+      "id": "en-rule-5",
+      "front": "Ändert sich die Vergangenheitsform von go mit der Person?",
+      "back": "Sie bleibt bei allen Personen gleich. Nur bei be unterscheidest du was und were.\nI went. She went.\nIch ging. Sie ging."
+    },
+    {
+      "id": "en-rule-6",
+      "front": "Wie fragst du, ob jemand etwas gemacht hat?",
+      "back": "Did + Person + Grundform.\nDid you eat?\nHast du gegessen?"
+    },
+    {
+      "id": "en-rule-7",
+      "front": "Wie verneinst du ein Vollverb im Simple Past?",
+      "back": "Did not oder didn’t + Grundform.\nHe didn’t see us.\nEr sah uns nicht."
+    },
+    {
+      "id": "en-rule-8",
+      "front": "Wie bildest du eine Frage mit was oder were?",
+      "back": "Stelle was oder were vor das Subjekt.\nWere you at school?\nWarst du in der Schule?"
+    },
+    {
+      "id": "en-rule-9",
+      "front": "Wie verneinst du was und were?",
+      "back": "Was not und were not lassen sich zu wasn’t und weren’t verkürzen.\nWe weren’t at home.\nWir waren nicht zu Hause."
+    },
+    {
+      "id": "en-rule-10",
+      "front": "Wie antwortest du kurz auf „Did you go?“?",
+      "back": "Wiederhole das Hilfsverb in der Kurzantwort.\nYes, I did. / No, I didn’t.\nJa. / Nein."
+    },
+    {
+      "id": "en-rule-11",
+      "front": "Was passiert bei Verben auf -e wie live?",
+      "back": "Hänge bei regelmäßigen Verben nur ein d an.\nWe lived in London.\nWir wohnten in London."
+    },
+    {
+      "id": "en-rule-12",
+      "front": "Was passiert mit dem y in study?",
+      "back": "Nach einem Konsonanten wird -y zu -ied. Nach einem Vokal bleibt das y, etwa bei played.\nI studied English.\nIch lernte Englisch."
+    }
+  ]
+}

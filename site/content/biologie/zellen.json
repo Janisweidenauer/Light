@@ -1,0 +1,58 @@
+{
+  "id": "bio-zellen",
+  "title": "Zellbiologie",
+  "version": 1,
+  "order": 2,
+  "color": "sky",
+  "icon": "flask",
+  "cards": [
+    {
+      "id": "bio-v1-1",
+      "front": "Was ist die kleinste lebende Einheit eines Organismus?",
+      "back": "Die Zelle",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-12",
+      "front": "Welche Struktur umschließt jede Zelle?",
+      "back": "Die Zellmembran",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-8",
+      "front": "Woraus bestehen Proteine?",
+      "back": "Aus Aminosäuren",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-7",
+      "front": "Wo werden in Zellen Proteine aufgebaut?",
+      "back": "An den Ribosomen",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-3",
+      "front": "Wo findet die Fotosynthese in Pflanzenzellen statt?",
+      "back": "In den Chloroplasten",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-11",
+      "front": "Wie nennt man die Teilung eines Zellkerns in zwei genetisch gleiche Kerne?",
+      "back": "Mitose",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-4",
+      "front": "Wie heißt der Träger der Erbinformation in Zellen?",
+      "back": "DNA (Desoxyribonukleinsäure)",
+      "legacy": true
+    },
+    {
+      "id": "bio-v1-5",
+      "front": "Welche vier Basen enthält die DNA?",
+      "back": "Adenin, Thymin, Guanin und Cytosin",
+      "legacy": true
+    }
+  ]
+}

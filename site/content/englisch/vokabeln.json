@@ -1,0 +1,156 @@
+{
+  "id": "en-vokabeln",
+  "title": "Vokabeln",
+  "version": 1,
+  "order": 2,
+  "color": "sky",
+  "icon": "cards",
+  "cards": [
+    {
+      "id": "en-basic-1",
+      "front": "Guten Morgen!",
+      "back": "Good morning!"
+    },
+    {
+      "id": "en-basic-2",
+      "front": "Danke!",
+      "back": "Thank you!"
+    },
+    {
+      "id": "en-basic-3",
+      "front": "Auf Wiedersehen!",
+      "back": "Goodbye!"
+    },
+    {
+      "id": "en-basic-4",
+      "front": "Wie geht es dir?",
+      "back": "How are you?"
+    },
+    {
+      "id": "en-basic-5",
+      "front": "der Name",
+      "back": "name"
+    },
+    {
+      "id": "en-basic-6",
+      "front": "die Familie",
+      "back": "family"
+    },
+    {
+      "id": "en-basic-7",
+      "front": "die Schule",
+      "back": "school"
+    },
+    {
+      "id": "en-basic-8",
+      "front": "das Haus",
+      "back": "house"
+    },
+    {
+      "id": "en-basic-9",
+      "front": "heute",
+      "back": "today"
+    },
+    {
+      "id": "en-basic-10",
+      "front": "gestern",
+      "back": "yesterday"
+    },
+    {
+      "id": "en-v1-13",
+      "front": "sich erinnern",
+      "back": "to remember",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-15",
+      "front": "erklären",
+      "back": "to explain",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-16",
+      "front": "entscheiden",
+      "back": "to decide",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-14",
+      "front": "sich verbessern",
+      "back": "to improve",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-5",
+      "front": "die Reise (der Weg)",
+      "back": "journey",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-6",
+      "front": "die Nachbarschaft",
+      "back": "neighbourhood / neighborhood",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-7",
+      "front": "die Gewohnheit",
+      "back": "habit",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-8",
+      "front": "die Umwelt",
+      "back": "environment",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-12",
+      "front": "erfolgreich",
+      "back": "successful",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-9",
+      "front": "zuverlässig",
+      "back": "reliable",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-10",
+      "front": "neugierig",
+      "back": "curious",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-11",
+      "front": "vorsichtig",
+      "back": "careful",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-2",
+      "front": "die Entscheidung",
+      "back": "decision",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-1",
+      "front": "die Gelegenheit",
+      "back": "opportunity",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-4",
+      "front": "die Erfahrung",
+      "back": "experience",
+      "legacy": true
+    },
+    {
+      "id": "en-v1-3",
+      "front": "die Herausforderung",
+      "back": "challenge",
+      "legacy": true
+    }
+  ]
+}

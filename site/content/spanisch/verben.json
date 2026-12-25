@@ -1,0 +1,221 @@
+{
+  "id": "es-verben",
+  "title": "Verben",
+  "version": 1,
+  "order": 1,
+  "color": "sun",
+  "icon": "language",
+  "kind": "conjugation",
+  "subtitle": "Formen & Zeiten",
+  "verbs": {
+    "ser": {
+      "meaning": "sein (Identität, Herkunft)",
+      "example": "Soy de Berlín.\nIch komme aus Berlin.",
+      "present": "soy eres es somos sois son",
+      "past": "fui fuiste fue fuimos fuisteis fueron",
+      "subj": "sea seas sea seamos seáis sean",
+      "command": "sé",
+      "participle": "sido",
+      "gerund": "siendo"
+    },
+    "estar": {
+      "meaning": "sein (Ort, Zustand)",
+      "example": "Estamos en casa.\nWir sind zu Hause.",
+      "present": "estoy estás está estamos estáis están",
+      "past": "estuve estuviste estuvo estuvimos estuvisteis estuvieron",
+      "subj": "esté estés esté estemos estéis estén",
+      "command": "estate",
+      "participle": "estado",
+      "gerund": "estando"
+    },
+    "tener": {
+      "meaning": "haben, besitzen",
+      "example": "Tengo dos hermanas.\nIch habe zwei Schwestern.",
+      "present": "tengo tienes tiene tenemos tenéis tienen",
+      "past": "tuve tuviste tuvo tuvimos tuvisteis tuvieron",
+      "subj": "tenga tengas tenga tengamos tengáis tengan",
+      "future": "tendr",
+      "command": "ten",
+      "participle": "tenido",
+      "gerund": "teniendo"
+    },
+    "ir": {
+      "meaning": "gehen, fahren",
+      "example": "Voy al colegio en bici.\nIch fahre mit dem Rad zur Schule.",
+      "present": "voy vas va vamos vais van",
+      "past": "fui fuiste fue fuimos fuisteis fueron",
+      "subj": "vaya vayas vaya vayamos vayáis vayan",
+      "command": "ve",
+      "participle": "ido",
+      "gerund": "yendo"
+    },
+    "hacer": {
+      "meaning": "machen, tun",
+      "example": "Hago la cena.\nIch mache das Abendessen.",
+      "present": "hago haces hace hacemos hacéis hacen",
+      "past": "hice hiciste hizo hicimos hicisteis hicieron",
+      "subj": "haga hagas haga hagamos hagáis hagan",
+      "future": "har",
+      "command": "haz",
+      "participle": "hecho",
+      "gerund": "haciendo"
+    },
+    "haber": {
+      "meaning": "haben (Hilfsverb), es gibt",
+      "example": "Hay una mesa. He comido.\nEs gibt einen Tisch. Ich habe gegessen.",
+      "present": "he has ha hemos habéis han",
+      "past": "hube hubiste hubo hubimos hubisteis hubieron",
+      "subj": "haya hayas haya hayamos hayáis hayan",
+      "future": "habr",
+      "participle": "habido",
+      "gerund": "habiendo"
+    },
+    "poder": {
+      "meaning": "können, dürfen",
+      "example": "¿Puedes venir mañana?\nKannst du morgen kommen?",
+      "present": "puedo puedes puede podemos podéis pueden",
+      "past": "pude pudiste pudo pudimos pudisteis pudieron",
+      "subj": "pueda puedas pueda podamos podáis puedan",
+      "future": "podr",
+      "command": "puede",
+      "participle": "podido",
+      "gerund": "pudiendo"
+    },
+    "querer": {
+      "meaning": "wollen, lieben",
+      "example": "Quiero aprender español.\nIch möchte Spanisch lernen.",
+      "present": "quiero quieres quiere queremos queréis quieren",
+      "past": "quise quisiste quiso quisimos quisisteis quisieron",
+      "subj": "quiera quieras quiera queramos queráis quieran",
+      "future": "querr",
+      "command": "quiere",
+      "participle": "querido",
+      "gerund": "queriendo"
+    },
+    "decir": {
+      "meaning": "sagen",
+      "example": "Siempre digo la verdad.\nIch sage immer die Wahrheit.",
+      "present": "digo dices dice decimos decís dicen",
+      "past": "dije dijiste dijo dijimos dijisteis dijeron",
+      "subj": "diga digas diga digamos digáis digan",
+      "future": "dir",
+      "command": "di",
+      "participle": "dicho",
+      "gerund": "diciendo"
+    },
+    "dar": {
+      "meaning": "geben",
+      "example": "Te doy mi número.\nIch gebe dir meine Nummer.",
+      "present": "doy das da damos dais dan",
+      "past": "di diste dio dimos disteis dieron",
+      "subj": "dé des dé demos deis den",
+      "command": "da",
+      "participle": "dado",
+      "gerund": "dando"
+    },
+    "ver": {
+      "meaning": "sehen",
+      "example": "Veo el mar.\nIch sehe das Meer.",
+      "present": "veo ves ve vemos veis ven",
+      "past": "vi viste vio vimos visteis vieron",
+      "subj": "vea veas vea veamos veáis vean",
+      "command": "ve",
+      "participle": "visto",
+      "gerund": "viendo"
+    },
+    "saber": {
+      "meaning": "wissen, etwas können",
+      "example": "Sé nadar.\nIch kann schwimmen.",
+      "present": "sé sabes sabe sabemos sabéis saben",
+      "past": "supe supiste supo supimos supisteis supieron",
+      "subj": "sepa sepas sepa sepamos sepáis sepan",
+      "future": "sabr",
+      "command": "sabe",
+      "participle": "sabido",
+      "gerund": "sabiendo"
+    },
+    "venir": {
+      "meaning": "kommen",
+      "example": "Vengo del mercado.\nIch komme vom Markt.",
+      "present": "vengo vienes viene venimos venís vienen",
+      "past": "vine viniste vino vinimos vinisteis vinieron",
+      "subj": "venga vengas venga vengamos vengáis vengan",
+      "future": "vendr",
+      "command": "ven",
+      "participle": "venido",
+      "gerund": "viniendo"
+    },
+    "poner": {
+      "meaning": "stellen, legen, setzen",
+      "example": "Pongo la taza en la mesa.\nIch stelle die Tasse auf den Tisch.",
+      "present": "pongo pones pone ponemos ponéis ponen",
+      "past": "puse pusiste puso pusimos pusisteis pusieron",
+      "subj": "ponga pongas ponga pongamos pongáis pongan",
+      "future": "pondr",
+      "command": "pon",
+      "participle": "puesto",
+      "gerund": "poniendo"
+    },
+    "salir": {
+      "meaning": "hinausgehen, ausgehen",
+      "example": "Salgo a las ocho.\nIch gehe um acht los.",
+      "present": "salgo sales sale salimos salís salen",
+      "past": "salí saliste salió salimos salisteis salieron",
+      "subj": "salga salgas salga salgamos salgáis salgan",
+      "future": "saldr",
+      "command": "sal",
+      "participle": "salido",
+      "gerund": "saliendo"
+    },
+    "conocer": {
+      "meaning": "kennen, kennenlernen",
+      "example": "Conozco bien la ciudad.\nIch kenne die Stadt gut.",
+      "present": "conozco conoces conoce conocemos conocéis conocen",
+      "past": "conocí conociste conoció conocimos conocisteis conocieron",
+      "subj": "conozca conozcas conozca conozcamos conozcáis conozcan",
+      "command": "conoce",
+      "participle": "conocido",
+      "gerund": "conociendo"
+    },
+    "volver": {
+      "meaning": "zurückkehren",
+      "example": "Volvemos el lunes.\nWir kommen am Montag zurück.",
+      "present": "vuelvo vuelves vuelve volvemos volvéis vuelven",
+      "past": "volví volviste volvió volvimos volvisteis volvieron",
+      "subj": "vuelva vuelvas vuelva volvamos volváis vuelvan",
+      "command": "vuelve",
+      "participle": "vuelto",
+      "gerund": "volviendo"
+    },
+    "pensar": {
+      "meaning": "denken, vorhaben",
+      "example": "Pienso en ti.\nIch denke an dich.",
+      "present": "pienso piensas piensa pensamos pensáis piensan",
+      "past": "pensé pensaste pensó pensamos pensasteis pensaron",
+      "subj": "piense pienses piense pensemos penséis piensen",
+      "command": "piensa",
+      "participle": "pensado",
+      "gerund": "pensando"
+    },
+    "seguir": {
+      "meaning": "folgen, weitermachen",
+      "example": "Sigo tus consejos.\nIch befolge deine Ratschläge.",
+      "present": "sigo sigues sigue seguimos seguís siguen",
+      "past": "seguí seguiste siguió seguimos seguisteis siguieron",
+      "subj": "siga sigas siga sigamos sigáis sigan",
+      "command": "sigue",
+      "participle": "seguido",
+      "gerund": "siguiendo"
+    },
+    "sentir": {
+      "meaning": "fühlen, empfinden",
+      "example": "Siento el viento.\nIch spüre den Wind.",
+      "present": "siento sientes siente sentimos sentís sienten",
+      "past": "sentí sentiste sintió sentimos sentisteis sintieron",
+      "subj": "sienta sientas sienta sintamos sintáis sientan",
+      "command": "siente",
+      "participle": "sentido",
+      "gerund": "sintiendo"
+    }
+  }
+}

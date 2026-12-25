@@ -1,0 +1,40 @@
+{
+  "id": "mathe-geometrie",
+  "title": "Geometrie",
+  "version": 1,
+  "order": 2,
+  "color": "peach",
+  "icon": "star",
+  "cards": [
+    {
+      "id": "mathe-v1-3",
+      "front": "Wie groß ist die Winkelsumme eines ebenen Dreiecks?",
+      "back": "180°",
+      "legacy": true
+    },
+    {
+      "id": "mathe-v1-1",
+      "front": "Wie berechnet man die Fläche eines Dreiecks?",
+      "back": "A = (g × h) / 2",
+      "legacy": true
+    },
+    {
+      "id": "mathe-v1-4",
+      "front": "Wie berechnet man den Umfang eines Kreises?",
+      "back": "U = 2πr",
+      "legacy": true
+    },
+    {
+      "id": "mathe-v1-5",
+      "front": "Wie berechnet man die Fläche eines Kreises?",
+      "back": "A = πr²",
+      "legacy": true
+    },
+    {
+      "id": "mathe-v1-2",
+      "front": "Wie lautet der Satz des Pythagoras?",
+      "back": "a² + b² = c²\nIm rechtwinkligen Dreieck ist c die Hypotenuse.",
+      "legacy": true
+    }
+  ]
+}

@@ -1,0 +1,815 @@
+{
+  "id": "en-simple-past",
+  "title": "Simple Past",
+  "version": 1,
+  "order": 1,
+  "color": "rose",
+  "icon": "language",
+  "kind": "simple-past",
+  "subtitle": "Unregelmäßige Verben",
+  "cards": [
+    {
+      "id": "en-past-be",
+      "base": "be",
+      "meaning": "sein",
+      "past": "was / were",
+      "example": "I was tired. We were tired.",
+      "translation": "Ich war müde. Wir waren müde.",
+      "note": "I, he, she, it → was · you, we, they → were"
+    },
+    {
+      "id": "en-past-have",
+      "base": "have",
+      "meaning": "haben",
+      "past": "had",
+      "example": "We had a dog.",
+      "translation": "Wir hatten einen Hund."
+    },
+    {
+      "id": "en-past-do",
+      "base": "do",
+      "meaning": "tun, machen",
+      "past": "did",
+      "example": "I did my homework.",
+      "translation": "Ich machte meine Hausaufgaben."
+    },
+    {
+      "id": "en-past-go",
+      "base": "go",
+      "meaning": "gehen",
+      "past": "went",
+      "example": "We went home.",
+      "translation": "Wir gingen nach Hause."
+    },
+    {
+      "id": "en-past-come",
+      "base": "come",
+      "meaning": "kommen",
+      "past": "came",
+      "example": "She came early.",
+      "translation": "Sie kam früh."
+    },
+    {
+      "id": "en-past-see",
+      "base": "see",
+      "meaning": "sehen",
+      "past": "saw",
+      "example": "I saw a cat.",
+      "translation": "Ich sah eine Katze."
+    },
+    {
+      "id": "en-past-get",
+      "base": "get",
+      "meaning": "bekommen",
+      "past": "got",
+      "example": "He got a gift.",
+      "translation": "Er bekam ein Geschenk."
+    },
+    {
+      "id": "en-past-make",
+      "base": "make",
+      "meaning": "machen",
+      "past": "made",
+      "example": "We made a cake.",
+      "translation": "Wir backten einen Kuchen."
+    },
+    {
+      "id": "en-past-say",
+      "base": "say",
+      "meaning": "sagen",
+      "past": "said",
+      "example": "She said hello.",
+      "translation": "Sie sagte Hallo."
+    },
+    {
+      "id": "en-past-take",
+      "base": "take",
+      "meaning": "nehmen",
+      "past": "took",
+      "example": "I took the bus.",
+      "translation": "Ich nahm den Bus."
+    },
+    {
+      "id": "en-past-give",
+      "base": "give",
+      "meaning": "geben",
+      "past": "gave",
+      "example": "He gave me a key.",
+      "translation": "Er gab mir einen Schlüssel."
+    },
+    {
+      "id": "en-past-eat",
+      "base": "eat",
+      "meaning": "essen",
+      "past": "ate",
+      "example": "They ate pizza.",
+      "translation": "Sie aßen Pizza."
+    },
+    {
+      "id": "en-past-drink",
+      "base": "drink",
+      "meaning": "trinken",
+      "past": "drank",
+      "example": "We drank water.",
+      "translation": "Wir tranken Wasser."
+    },
+    {
+      "id": "en-past-know",
+      "base": "know",
+      "meaning": "wissen",
+      "past": "knew",
+      "example": "I knew the answer.",
+      "translation": "Ich wusste die Antwort."
+    },
+    {
+      "id": "en-past-think",
+      "base": "think",
+      "meaning": "denken",
+      "past": "thought",
+      "example": "I thought of you.",
+      "translation": "Ich dachte an dich."
+    },
+    {
+      "id": "en-past-find",
+      "base": "find",
+      "meaning": "finden",
+      "past": "found",
+      "example": "We found the ball.",
+      "translation": "Wir fanden den Ball."
+    },
+    {
+      "id": "en-past-tell",
+      "base": "tell",
+      "meaning": "erzählen",
+      "past": "told",
+      "example": "She told a story.",
+      "translation": "Sie erzählte eine Geschichte."
+    },
+    {
+      "id": "en-past-buy",
+      "base": "buy",
+      "meaning": "kaufen",
+      "past": "bought",
+      "example": "He bought bread.",
+      "translation": "Er kaufte Brot."
+    },
+    {
+      "id": "en-past-bring",
+      "base": "bring",
+      "meaning": "bringen",
+      "past": "brought",
+      "example": "I brought flowers.",
+      "translation": "Ich brachte Blumen mit."
+    },
+    {
+      "id": "en-past-leave",
+      "base": "leave",
+      "meaning": "verlassen",
+      "past": "left",
+      "example": "They left the house.",
+      "translation": "Sie verließen das Haus."
+    },
+    {
+      "id": "en-past-read",
+      "base": "read",
+      "meaning": "lesen",
+      "past": "read",
+      "example": "I read a book yesterday.",
+      "translation": "Gestern las ich ein Buch.",
+      "note": "Die Schreibweise bleibt gleich. Im Simple Past klingt read wie red."
+    },
+    {
+      "id": "en-past-write",
+      "base": "write",
+      "meaning": "schreiben",
+      "past": "wrote",
+      "example": "We wrote a letter.",
+      "translation": "Wir schrieben einen Brief."
+    },
+    {
+      "id": "en-past-speak",
+      "base": "speak",
+      "meaning": "sprechen",
+      "past": "spoke",
+      "example": "They spoke English.",
+      "translation": "Sie sprachen Englisch."
+    },
+    {
+      "id": "en-past-hear",
+      "base": "hear",
+      "meaning": "hören",
+      "past": "heard",
+      "example": "I heard a noise.",
+      "translation": "Ich hörte ein Geräusch."
+    },
+    {
+      "id": "en-past-meet",
+      "base": "meet",
+      "meaning": "treffen",
+      "past": "met",
+      "example": "We met at school.",
+      "translation": "Wir trafen uns in der Schule."
+    },
+    {
+      "id": "en-past-feel",
+      "base": "feel",
+      "meaning": "sich fühlen",
+      "past": "felt",
+      "example": "He felt better.",
+      "translation": "Er fühlte sich besser."
+    },
+    {
+      "id": "en-past-sit",
+      "base": "sit",
+      "meaning": "sitzen",
+      "past": "sat",
+      "example": "She sat by the window.",
+      "translation": "Sie saß am Fenster."
+    },
+    {
+      "id": "en-past-stand",
+      "base": "stand",
+      "meaning": "stehen",
+      "past": "stood",
+      "example": "We stood outside.",
+      "translation": "Wir standen draußen."
+    },
+    {
+      "id": "en-past-run",
+      "base": "run",
+      "meaning": "laufen",
+      "past": "ran",
+      "example": "I ran to the station.",
+      "translation": "Ich lief zum Bahnhof."
+    },
+    {
+      "id": "en-past-sleep",
+      "base": "sleep",
+      "meaning": "schlafen",
+      "past": "slept",
+      "example": "The baby slept well.",
+      "translation": "Das Baby schlief gut."
+    },
+    {
+      "id": "en-past-put",
+      "base": "put",
+      "meaning": "legen, stellen",
+      "past": "put",
+      "example": "I put my bag down.",
+      "translation": "Ich stellte meine Tasche ab."
+    },
+    {
+      "id": "en-past-let",
+      "base": "let",
+      "meaning": "lassen",
+      "past": "let",
+      "example": "They let us in.",
+      "translation": "Sie ließen uns herein."
+    },
+    {
+      "id": "en-past-cut",
+      "base": "cut",
+      "meaning": "schneiden",
+      "past": "cut",
+      "example": "He cut the bread.",
+      "translation": "Er schnitt das Brot."
+    },
+    {
+      "id": "en-past-cost",
+      "base": "cost",
+      "meaning": "kosten",
+      "past": "cost",
+      "example": "The ticket cost ten euros.",
+      "translation": "Die Fahrkarte kostete zehn Euro."
+    },
+    {
+      "id": "en-past-hit",
+      "base": "hit",
+      "meaning": "treffen",
+      "past": "hit",
+      "example": "The ball hit the wall.",
+      "translation": "Der Ball traf die Wand."
+    },
+    {
+      "id": "en-past-hurt",
+      "base": "hurt",
+      "meaning": "wehtun",
+      "past": "hurt",
+      "example": "My knee hurt.",
+      "translation": "Mein Knie tat weh."
+    },
+    {
+      "id": "en-past-set",
+      "base": "set",
+      "meaning": "decken, setzen",
+      "past": "set",
+      "example": "She set the table.",
+      "translation": "Sie deckte den Tisch."
+    },
+    {
+      "id": "en-past-shut",
+      "base": "shut",
+      "meaning": "schließen",
+      "past": "shut",
+      "example": "I shut the door.",
+      "translation": "Ich schloss die Tür."
+    },
+    {
+      "id": "en-past-hold",
+      "base": "hold",
+      "meaning": "halten",
+      "past": "held",
+      "example": "She held my hand.",
+      "translation": "Sie hielt meine Hand."
+    },
+    {
+      "id": "en-past-keep",
+      "base": "keep",
+      "meaning": "behalten",
+      "past": "kept",
+      "example": "He kept the photo.",
+      "translation": "Er behielt das Foto."
+    },
+    {
+      "id": "en-past-send",
+      "base": "send",
+      "meaning": "schicken",
+      "past": "sent",
+      "example": "They sent a card.",
+      "translation": "Sie schickten eine Karte."
+    },
+    {
+      "id": "en-past-spend",
+      "base": "spend",
+      "meaning": "verbringen",
+      "past": "spent",
+      "example": "We spent a week in Rome.",
+      "translation": "Wir verbrachten eine Woche in Rom."
+    },
+    {
+      "id": "en-past-lend",
+      "base": "lend",
+      "meaning": "verleihen",
+      "past": "lent",
+      "example": "She lent me her bike.",
+      "translation": "Sie lieh mir ihr Fahrrad."
+    },
+    {
+      "id": "en-past-build",
+      "base": "build",
+      "meaning": "bauen",
+      "past": "built",
+      "example": "They built a bridge.",
+      "translation": "Sie bauten eine Brücke."
+    },
+    {
+      "id": "en-past-lose",
+      "base": "lose",
+      "meaning": "verlieren",
+      "past": "lost",
+      "example": "I lost my keys.",
+      "translation": "Ich verlor meine Schlüssel."
+    },
+    {
+      "id": "en-past-win",
+      "base": "win",
+      "meaning": "gewinnen",
+      "past": "won",
+      "example": "Our team won the game.",
+      "translation": "Unsere Mannschaft gewann das Spiel."
+    },
+    {
+      "id": "en-past-pay",
+      "base": "pay",
+      "meaning": "bezahlen",
+      "past": "paid",
+      "example": "We paid in cash.",
+      "translation": "Wir bezahlten bar."
+    },
+    {
+      "id": "en-past-sell",
+      "base": "sell",
+      "meaning": "verkaufen",
+      "past": "sold",
+      "example": "She sold her car.",
+      "translation": "Sie verkaufte ihr Auto."
+    },
+    {
+      "id": "en-past-teach",
+      "base": "teach",
+      "meaning": "unterrichten",
+      "past": "taught",
+      "example": "He taught maths.",
+      "translation": "Er unterrichtete Mathematik."
+    },
+    {
+      "id": "en-past-catch",
+      "base": "catch",
+      "meaning": "fangen",
+      "past": "caught",
+      "example": "I caught the ball.",
+      "translation": "Ich fing den Ball."
+    },
+    {
+      "id": "en-past-begin",
+      "base": "begin",
+      "meaning": "beginnen",
+      "past": "began",
+      "example": "The film began at six.",
+      "translation": "Der Film begann um sechs."
+    },
+    {
+      "id": "en-past-sing",
+      "base": "sing",
+      "meaning": "singen",
+      "past": "sang",
+      "example": "She sang a song.",
+      "translation": "Sie sang ein Lied."
+    },
+    {
+      "id": "en-past-swim",
+      "base": "swim",
+      "meaning": "schwimmen",
+      "past": "swam",
+      "example": "We swam in the lake.",
+      "translation": "Wir schwammen im See."
+    },
+    {
+      "id": "en-past-ring",
+      "base": "ring",
+      "meaning": "klingeln",
+      "past": "rang",
+      "example": "The phone rang.",
+      "translation": "Das Telefon klingelte."
+    },
+    {
+      "id": "en-past-become",
+      "base": "become",
+      "meaning": "werden",
+      "past": "became",
+      "example": "He became a teacher.",
+      "translation": "Er wurde Lehrer."
+    },
+    {
+      "id": "en-past-drive",
+      "base": "drive",
+      "meaning": "fahren",
+      "past": "drove",
+      "example": "We drove to the beach.",
+      "translation": "Wir fuhren zum Strand."
+    },
+    {
+      "id": "en-past-ride",
+      "base": "ride",
+      "meaning": "reiten",
+      "past": "rode",
+      "example": "I rode a horse.",
+      "translation": "Ich ritt auf einem Pferd."
+    },
+    {
+      "id": "en-past-fly",
+      "base": "fly",
+      "meaning": "fliegen",
+      "past": "flew",
+      "example": "We flew to Spain.",
+      "translation": "Wir flogen nach Spanien."
+    },
+    {
+      "id": "en-past-fall",
+      "base": "fall",
+      "meaning": "fallen",
+      "past": "fell",
+      "example": "The glass fell.",
+      "translation": "Das Glas fiel herunter."
+    },
+    {
+      "id": "en-past-break",
+      "base": "break",
+      "meaning": "zerbrechen",
+      "past": "broke",
+      "example": "She broke a cup.",
+      "translation": "Sie zerbrach eine Tasse."
+    },
+    {
+      "id": "en-past-choose",
+      "base": "choose",
+      "meaning": "auswählen",
+      "past": "chose",
+      "example": "I chose the blue one.",
+      "translation": "Ich wählte das Blaue aus."
+    },
+    {
+      "id": "en-past-forget",
+      "base": "forget",
+      "meaning": "vergessen",
+      "past": "forgot",
+      "example": "I forgot my lunch.",
+      "translation": "Ich vergaß mein Mittagessen."
+    },
+    {
+      "id": "en-past-wake",
+      "base": "wake",
+      "meaning": "aufwachen",
+      "past": "woke",
+      "example": "I woke up at seven.",
+      "translation": "Ich wachte um sieben auf."
+    },
+    {
+      "id": "en-past-wear",
+      "base": "wear",
+      "meaning": "tragen",
+      "past": "wore",
+      "example": "She wore a red hat.",
+      "translation": "Sie trug einen roten Hut."
+    },
+    {
+      "id": "en-past-grow",
+      "base": "grow",
+      "meaning": "wachsen",
+      "past": "grew",
+      "example": "The tree grew quickly.",
+      "translation": "Der Baum wuchs schnell."
+    },
+    {
+      "id": "en-past-throw",
+      "base": "throw",
+      "meaning": "werfen",
+      "past": "threw",
+      "example": "He threw a stone.",
+      "translation": "Er warf einen Stein."
+    },
+    {
+      "id": "en-past-draw",
+      "base": "draw",
+      "meaning": "zeichnen",
+      "past": "drew",
+      "example": "I drew a picture.",
+      "translation": "Ich zeichnete ein Bild."
+    },
+    {
+      "id": "en-past-blow",
+      "base": "blow",
+      "meaning": "wehen",
+      "past": "blew",
+      "example": "The wind blew all night.",
+      "translation": "Der Wind wehte die ganze Nacht."
+    },
+    {
+      "id": "en-past-spring",
+      "base": "spring",
+      "meaning": "springen",
+      "past": "sprang",
+      "example": "The cat sprang onto the bed.",
+      "translation": "Die Katze sprang aufs Bett."
+    },
+    {
+      "id": "en-past-understand",
+      "base": "understand",
+      "meaning": "verstehen",
+      "past": "understood",
+      "example": "We understood the question.",
+      "translation": "Wir verstanden die Frage."
+    },
+    {
+      "id": "en-past-mean",
+      "base": "mean",
+      "meaning": "bedeuten",
+      "past": "meant",
+      "example": "That meant a lot to me.",
+      "translation": "Das bedeutete mir viel."
+    },
+    {
+      "id": "en-past-lead",
+      "base": "lead",
+      "meaning": "führen",
+      "past": "led",
+      "example": "The path led to the river.",
+      "translation": "Der Weg führte zum Fluss."
+    },
+    {
+      "id": "en-past-feed",
+      "base": "feed",
+      "meaning": "füttern",
+      "past": "fed",
+      "example": "I fed the ducks.",
+      "translation": "Ich fütterte die Enten."
+    },
+    {
+      "id": "en-past-fight",
+      "base": "fight",
+      "meaning": "kämpfen",
+      "past": "fought",
+      "example": "They fought for freedom.",
+      "translation": "Sie kämpften für Freiheit."
+    },
+    {
+      "id": "en-past-seek",
+      "base": "seek",
+      "meaning": "suchen",
+      "past": "sought",
+      "example": "We sought shelter.",
+      "translation": "Wir suchten Schutz."
+    },
+    {
+      "id": "en-past-stick",
+      "base": "stick",
+      "meaning": "kleben",
+      "past": "stuck",
+      "example": "The label stuck to my hand.",
+      "translation": "Das Etikett klebte an meiner Hand."
+    },
+    {
+      "id": "en-past-rise",
+      "base": "rise",
+      "meaning": "aufgehen, steigen",
+      "past": "rose",
+      "example": "The sun rose early.",
+      "translation": "Die Sonne ging früh auf."
+    },
+    {
+      "id": "en-past-hide",
+      "base": "hide",
+      "meaning": "verstecken",
+      "past": "hid",
+      "example": "I hid the gift.",
+      "translation": "Ich versteckte das Geschenk."
+    },
+    {
+      "id": "en-past-bite",
+      "base": "bite",
+      "meaning": "beißen",
+      "past": "bit",
+      "example": "The dog bit my shoe.",
+      "translation": "Der Hund biss in meinen Schuh."
+    },
+    {
+      "id": "en-past-shake",
+      "base": "shake",
+      "meaning": "schütteln",
+      "past": "shook",
+      "example": "He shook his head.",
+      "translation": "Er schüttelte den Kopf."
+    },
+    {
+      "id": "en-past-steal",
+      "base": "steal",
+      "meaning": "stehlen",
+      "past": "stole",
+      "example": "Someone stole my bag.",
+      "translation": "Jemand stahl meine Tasche."
+    },
+    {
+      "id": "en-past-freeze",
+      "base": "freeze",
+      "meaning": "zufrieren",
+      "past": "froze",
+      "example": "The lake froze last winter.",
+      "translation": "Der See fror letzten Winter zu."
+    },
+    {
+      "id": "en-past-swear",
+      "base": "swear",
+      "meaning": "schwören",
+      "past": "swore",
+      "example": "He swore to tell the truth.",
+      "translation": "Er schwor, die Wahrheit zu sagen."
+    },
+    {
+      "id": "en-past-tear",
+      "base": "tear",
+      "meaning": "zerreißen",
+      "past": "tore",
+      "example": "I tore the letter in half.",
+      "translation": "Ich riss den Brief in zwei Teile."
+    },
+    {
+      "id": "en-past-beat",
+      "base": "beat",
+      "meaning": "besiegen",
+      "past": "beat",
+      "example": "We beat the other team.",
+      "translation": "Wir besiegten die andere Mannschaft."
+    },
+    {
+      "id": "en-past-dig",
+      "base": "dig",
+      "meaning": "graben",
+      "past": "dug",
+      "example": "The dog dug a hole.",
+      "translation": "Der Hund grub ein Loch."
+    },
+    {
+      "id": "en-past-hang",
+      "base": "hang",
+      "meaning": "hängen",
+      "past": "hung",
+      "example": "My coat hung by the door.",
+      "translation": "Mein Mantel hing neben der Tür."
+    },
+    {
+      "id": "en-past-strike",
+      "base": "strike",
+      "meaning": "schlagen",
+      "past": "struck",
+      "example": "The clock struck twelve.",
+      "translation": "Die Uhr schlug zwölf."
+    },
+    {
+      "id": "en-past-sweep",
+      "base": "sweep",
+      "meaning": "fegen",
+      "past": "swept",
+      "example": "I swept the floor.",
+      "translation": "Ich fegte den Boden."
+    },
+    {
+      "id": "en-past-bend",
+      "base": "bend",
+      "meaning": "biegen",
+      "past": "bent",
+      "example": "He bent the wire.",
+      "translation": "Er bog den Draht."
+    },
+    {
+      "id": "en-past-lie",
+      "base": "lie",
+      "meaning": "liegen",
+      "past": "lay",
+      "example": "The cat lay on the sofa.",
+      "translation": "Die Katze lag auf dem Sofa.",
+      "note": "Lie im Sinne von lügen hat die regelmäßige Form lied."
+    },
+    {
+      "id": "en-past-lay",
+      "base": "lay",
+      "meaning": "hinlegen",
+      "past": "laid",
+      "example": "She laid the baby down.",
+      "translation": "Sie legte das Baby hin."
+    },
+    {
+      "id": "en-past-light",
+      "base": "light",
+      "meaning": "anzünden",
+      "past": "lit / lighted",
+      "example": "She lit a candle.",
+      "translation": "Sie zündete eine Kerze an."
+    },
+    {
+      "id": "en-past-sink",
+      "base": "sink",
+      "meaning": "sinken",
+      "past": "sank",
+      "example": "The boat sank.",
+      "translation": "Das Boot sank."
+    },
+    {
+      "id": "en-past-shoot",
+      "base": "shoot",
+      "meaning": "schießen",
+      "past": "shot",
+      "example": "He shot at the goal.",
+      "translation": "Er schoss aufs Tor."
+    },
+    {
+      "id": "en-past-bleed",
+      "base": "bleed",
+      "meaning": "bluten",
+      "past": "bled",
+      "example": "My finger bled.",
+      "translation": "Mein Finger blutete."
+    },
+    {
+      "id": "en-past-smell",
+      "base": "smell",
+      "meaning": "riechen",
+      "past": "smelt / smelled",
+      "example": "The soup smelled good.",
+      "translation": "Die Suppe roch gut."
+    },
+    {
+      "id": "en-past-dream",
+      "base": "dream",
+      "meaning": "träumen",
+      "past": "dreamt / dreamed",
+      "example": "I dreamt of the sea.",
+      "translation": "Ich träumte vom Meer."
+    },
+    {
+      "id": "en-past-learn",
+      "base": "learn",
+      "meaning": "lernen",
+      "past": "learnt / learned",
+      "example": "I learnt a new word.",
+      "translation": "Ich lernte ein neues Wort."
+    },
+    {
+      "id": "en-past-deal",
+      "base": "deal",
+      "meaning": "austeilen",
+      "past": "dealt",
+      "example": "She dealt the cards.",
+      "translation": "Sie teilte die Karten aus."
+    }
+  ]
+}

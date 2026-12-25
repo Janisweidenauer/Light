@@ -1,0 +1,34 @@
+{
+  "id": "hist-ereignisse",
+  "title": "Meilensteine",
+  "version": 1,
+  "order": 2,
+  "color": "sun",
+  "icon": "temple",
+  "cards": [
+    {
+      "id": "hist-v1-9",
+      "front": "Wann landeten erstmals Menschen auf dem Mond?",
+      "back": "1969",
+      "legacy": true
+    },
+    {
+      "id": "hist-v1-7",
+      "front": "Wer entwickelte in Europa den Buchdruck mit beweglichen Metalllettern?",
+      "back": "Johannes Gutenberg",
+      "legacy": true
+    },
+    {
+      "id": "hist-v1-10",
+      "front": "Wo fanden die ersten Olympischen Spiele der Neuzeit statt?",
+      "back": "1896 in Athen",
+      "legacy": true
+    },
+    {
+      "id": "hist-v1-11",
+      "front": "Welche Stadt wurde 79 n. Chr. beim Ausbruch des Vesuvs verschüttet?",
+      "back": "Pompeji, ebenso wie Herculaneum",
+      "legacy": true
+    }
+  ]
+}
