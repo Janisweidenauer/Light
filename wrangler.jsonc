@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "light",
+  "compatibility_date": "2026-05-14",
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "./site"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "light",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js && npm test",
+    "test": "node --test",
+    "dev": "node scripts/build.js && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "wrangler": "4.141.0"
+  }
+}

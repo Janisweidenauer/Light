@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g stroke="#ffaf19" stroke-width="4" stroke-linecap="round">
+    <path d="M20 3v7m0 20v7M3 20h7m20 0h7"/>
+    <path transform="rotate(30 20 20)" d="M20 3v7m0 20v7M3 20h7m20 0h7"/>
+    <path transform="rotate(60 20 20)" d="M20 3v7m0 20v7M3 20h7m20 0h7"/>
+  </g>
+</svg>
