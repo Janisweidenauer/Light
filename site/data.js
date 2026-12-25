@@ -25,7 +25,7 @@ export function parseData(raw) {
     ids.add(id)
   }
   if (data.version !== 1 || !Array.isArray(data.decks)) throw new Error('Ungültiges Format')
-  const decks = data.decks.map(({ id, name, color, icon, example, cards }) => {
+  const decks = data.decks.map(({ id, name, color, icon, example, cards, spanishVersion }) => {
     checkId(id)
     if (!validText(name, maxName) || typeof color !== 'string' || !Object.hasOwn(colors, color) ||
         typeof icon !== 'string' || !Object.hasOwn(subjects, icon) || !Array.isArray(cards)) {
@@ -33,6 +33,7 @@ export function parseData(raw) {
     }
     return {
       id, name, color, icon, example: example === true,
+      ...(spanishVersion === 1 ? { spanishVersion } : {}),
       cards: cards.map(({ id, front, back, box, due }) => {
         checkId(id)
         if (!validText(front, maxSide) || !validText(back, maxSide) ||

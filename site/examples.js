@@ -1,4 +1,5 @@
 import { newCard } from './leitner.js'
+import { addSpanishCards } from './spanish.js'
 
 const examples = [
   ['Spanisch', 'sun', 'language', [
@@ -98,8 +99,9 @@ const examples = [
 ]
 
 export function starterDecks() {
-  return examples.map(([name, color, icon, pairs]) => ({
+  const decks = examples.map(([name, color, icon, pairs]) => ({
     id: crypto.randomUUID(), name, color, icon, example: true,
     cards: pairs.map(([front, back]) => newCard(front, back)),
   }))
+  return addSpanishCards(decks)
 }

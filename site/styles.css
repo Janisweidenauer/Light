@@ -511,3 +511,77 @@ progress::-moz-progress-bar { background: var(--accent) }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }
 }
+
+/* Spanish lessons */
+.course-filter {
+  max-width: 100%;
+  padding: 8px 13px;
+  min-height: 37px;
+  margin: 0 0 16px;
+  border-radius: 12px;
+  background: var(--soft);
+  font-size: 14px;
+  text-align: left;
+}
+.course-filter:hover { box-shadow: inset 0 0 0 1px var(--line) }
+.course-filter span { overflow-wrap: anywhere }
+.verb-fields:not([hidden]) { display: grid; gap: 18px }
+select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 11px 10px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 450;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  text-overflow: ellipsis;
+}
+label select { margin-top: 7px }
+.verb-fields label { min-width: 0 }
+.filter-count { font-size: 14px; text-align: center }
+.btn:disabled { opacity: .6; cursor: default }
+.verb-face, .grammar-face { width: 100%; margin: auto; padding: 18px 0; overflow-wrap: anywhere }
+.verb-face .tense { color: var(--muted); font-size: 16px; font-weight: 510 }
+.verb-face .infinitive { margin-top: 12px; font-size: 34px; font-weight: 660; line-height: 1.18; letter-spacing: -.03em }
+.translation { color: var(--muted); font-size: 17px; margin-top: 3px }
+.verb-answer { margin-top: 19px; font-size: 21px }
+.verb-answer span { color: var(--muted); font-weight: 460 }
+.verb-answer .blank { margin-left: 8px }
+.verb-answer strong { display: block; font-size: 28px; font-weight: 655; letter-spacing: -.02em; margin-top: 4px }
+.verb-face .link { margin: 12px 0 -18px }
+.grammar-face { font-size: 19px; text-wrap: pretty }
+.grammar-face .face { font-size: clamp(22px, 2.2vw, 29px) }
+.grammar-face .prompt { font-size: 17px; margin-bottom: 15px; padding-bottom: 15px }
+.example { margin-top: 18px; font-size: 20px; font-weight: 600 }
+.paradigm table { width: 100%; border-collapse: collapse; font-size: 16px }
+.paradigm td, .paradigm th { text-align: left; padding: 9px 10px; font-weight: 580; overflow-wrap: anywhere }
+.paradigm th { color: var(--muted); width: 43%; font-size: 14px; font-weight: 470 }
+.paradigm .current { background: var(--soft) }
+.paradigm .current td { border-radius: 0 8px 8px 0 }
+.paradigm .current th { border-radius: 8px 0 0 8px; color: var(--ink) }
+.paradigm p { margin-top: 16px; font-size: 14px }
+.study:has(.course-filter) .study-title { margin: 12px 0 }
+.study:has(.course-filter) progress { margin-bottom: 20px }
+.study:has(.course-filter) .flashcard { min-height: clamp(300px, 40svh, 390px); padding-block: 20px }
+@media (max-width: 630px), (max-height: 730px) {
+  .course-filter { font-size: 13px; padding: 8px 10px; margin-bottom: 14px }
+  .study:has(.course-filter) .flashcard { padding: 15px 17px; min-height: clamp(254px, 39svh, 360px) }
+  .study:has(.course-filter) progress { margin-bottom: 15px }
+  .study:has(.course-filter) .answers { margin-top: 14px }
+  .study:has(.course-filter) .study-title { margin: 8px 0 12px }
+  .verb-face, .grammar-face { padding: 11px 0 }
+  .verb-face .tense { font-size: 14px }
+  .verb-face .infinitive { font-size: 28px }
+  .verb-answer { font-size: 18px; margin-top: 14px }
+  .verb-answer strong { font-size: 24px }
+  .verb-face .link { margin: 9px 0 -10px }
+  .grammar-face, .example { font-size: 17px }
+  .translation, .grammar-face .prompt { font-size: 15px }
+  .paradigm td, .paradigm th { padding: 8px 6px }
+  .paradigm td { font-size: 15px }
+}

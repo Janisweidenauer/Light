@@ -2,6 +2,8 @@ import { calendarDay, dueCards, intervals, newCard, review, shuffledIds } from '
 import { colors, icon, subjects } from './icons.js'
 import { starterDecks } from './examples.js'
 import { maxName, maxSide, parseData, storageKey } from './data.js'
+import { addSpanishCards, selectedCards, selection, spanishRound, roundSize } from './spanish.js'
+import { filterButton, filterDialog, spanishFace, spanishStatus, referenceDialog } from './spanish-ui.js'
 
 const $ = selector => document.querySelector(selector)
 const app = $('#app')
@@ -15,7 +17,7 @@ const systemDark = matchMedia('(prefers-color-scheme: dark)')
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char])
-const countLabel = n => n === 1 ? '1 Karte' : n + ' Karten'
+const countLabel = n => n === 1 ? '1 Karte' : n.toLocaleString('de-DE') + ' Karten'
 const deckById = id => data.decks.find(deck => deck.id === id)
 const cardById = (deck, id) => deck.cards.find(card => card.id === id)
 const iconButton = (action, symbol, label, attrs = '') =>
@@ -56,12 +58,16 @@ let saved = null
 let temporary = false
 let session = null
 let today = calendarDay()
+let filter = selection()
+let listLimit = 36
 
 function load() {
   try {
     saved = localStorage.getItem(storageKey)
     if (saved !== null) {
       data = parseData(saved)
+      const decks = addSpanishCards(data.decks)
+      if (decks !== data.decks && !save(decks)) warn('Die neuen Spanischkarten konnten nicht gespeichert werden. Deine bisherigen Karten sind unverändert.')
       return
     }
     data = { version: 1, decks: starterDecks() }
@@ -119,9 +125,11 @@ systemDark.addEventListener('change', setTheme)
 
 function deckTile(deck) {
   const count = deck.cards.length
-  const due = dueCards(deck.cards, today).length
+  const eligible = dueCards(deck.cards, today)
+  const due = eligible.length
   const label = count === 0 ? 'Karte hinzufügen' :
-    due === count ? countLabel(count) : due ? `${due} von ${count} fällig` : 'Heute fertig'
+    !due ? 'Heute fertig' : due === count && eligible.every(card => card.due === null) ? countLabel(count) :
+    deck.spanishVersion ? spanishStatus(eligible) : `${due} von ${count} fällig`
   const action = count === 0 ? 'Karte hinzufügen' : due ? 'Lernen' : 'Öffnen'
   const name = escapeHTML(deck.name)
   return `
@@ -163,6 +171,7 @@ function showMenu(button) {
   button.setAttribute('aria-expanded', 'true')
   menu.innerHTML = [
     ['new-card', 'plus', 'Karte hinzufügen'],
+    ...(deck.spanishVersion ? [['filter', 'language', 'Lernstoff wählen']] : []),
     ['manage', 'cards', 'Karten verwalten'],
     ['edit-deck', 'edit', 'Kasten bearbeiten'],
     ['delete-deck', 'trash', 'Kasten löschen'],
@@ -265,9 +274,11 @@ function cardForm(deck, card) {
     const front = form.get('front').trim()
     const back = form.get('back').trim()
     const cards = editing ? deck.cards.map(item => item.id === card.id ? { ...card, front, back } : item)
-      : [...deck.cards, newCard(front, back)]
+      : deck.spanishVersion ? [newCard(front, back), ...deck.cards] : [...deck.cards, newCard(front, back)]
     if (!updateDeck({ ...deck, cards })) return
-    render()
+    if (!editing && deck.spanishVersion && ['verbs', 'grammar'].includes(filter.section)) {
+      openDeck('karten', deck, selection('words'))
+    } else render()
     if (action === 'more') cardForm(deckById(deck.id))
     else modal.close()
   })
@@ -277,8 +288,16 @@ function backButton() {
   return `<button data-act="home" class="link back">${icon('back', 19)}Karteikästen</button>`
 }
 
+function openDeck(page, deck, chosen = filter) {
+  const { section, inf, key } = chosen
+  const suffix = deck.spanishVersion && section !== 'all' ? `/${section}/${inf}/${key}` : ''
+  navigate(page + '/' + deck.id + suffix)
+}
+
 function manage(deck) {
-  const due = dueCards(deck.cards).length
+  const cards = selectedCards(deck.cards, filter)
+  const eligible = dueCards(cards)
+  const due = eligible.length
   const name = escapeHTML(deck.name)
   document.title = deck.name + ' · Light'
   app.innerHTML = `
@@ -288,16 +307,17 @@ function manage(deck) {
         <h1 dir="auto">${name}</h1>
         <div class="actions">
           <button class="btn secondary" data-act="new-card" data-id="${deck.id}">${icon('plus',18)}Neue Karte</button>
-          ${deck.cards.length ? `<button class="btn primary" data-act="${due ? 'start' : 'practice'}" data-id="${deck.id}">
-            ${due ? 'Lernen' : 'Alle üben'}${icon('arrow',18)}</button>` : ''}
+          ${cards.length ? `<button class="btn primary" data-act="${due ? 'start' : 'practice'}" data-id="${deck.id}">
+            ${due ? 'Lernen' : deck.spanishVersion ? 'Frei üben' : 'Alle üben'}${icon('arrow',18)}</button>` : ''}
         </div>
       </div>
+      ${filterButton(deck, filter)}
       <div class="compartments">${intervals.map((_, index) =>
-        `<div><span>Fach ${index + 1}</span><strong>${deck.cards.filter(card => card.box === index + 1).length}</strong></div>`
+        `<div><span>Fach ${index + 1}</span><strong>${cards.filter(card => card.box === index + 1).length}</strong></div>`
       ).join('')}</div>
-      ${deck.cards.length ? `
-        <p class="list-count">${countLabel(deck.cards.length)} · ${due} fällig</p>
-        <ul class="card-list">${deck.cards.map(card => `
+      ${cards.length ? `
+        <p class="list-count">${countLabel(cards.length)} · ${deck.spanishVersion && due ? spanishStatus(eligible) : due + ' fällig'}</p>
+        <ul class="card-list">${cards.slice(0, listLimit).map(card => `
           <li data-card="${card.id}">
             <button class="edit-card" data-act="edit-card" data-id="${deck.id}">
               <span dir="auto">${escapeHTML(card.front)}</span>
@@ -306,7 +326,9 @@ function manage(deck) {
             </button>
             ${iconButton('edit-card', 'edit', 'Karte bearbeiten', `data-id="${deck.id}"`)}
             ${iconButton('delete-card', 'trash', 'Karte löschen', `data-id="${deck.id}"`)}
-          </li>`).join('')}</ul>` :
+          </li>`).join('')}</ul>
+        ${cards.length > listLimit ? '<button class="btn secondary wide" data-act="more-cards">Weitere Karten anzeigen</button>' : ''}` :
+        deck.cards.length ? '<div class="empty">Keine Karten in dieser Auswahl.</div>' :
         '<div class="empty"><h2>Dein Kasten ist leer</h2><p>Füge die erste Karte hinzu, um loszulegen.</p></div>'}
     </section>`
 }
@@ -314,12 +336,15 @@ function manage(deck) {
 function study(deck, practice) {
   if (!deck.cards.length) return manage(deck)
   if (!session || session.deckId !== deck.id || session.practice !== practice) {
-    const cards = practice ? deck.cards : dueCards(deck.cards)
-    session = { deckId: deck.id, practice, ids: shuffledIds(cards), results: [], revealed: false }
+    const cards = selectedCards(deck.cards, filter)
+    if (!cards.length) return manage(deck)
+    const ids = deck.spanishVersion ? spanishRound(cards, practice) : shuffledIds(practice ? cards : dueCards(cards))
+    session = { deckId: deck.id, practice, ids, results: [], revealed: false }
   }
   const { ids, results, revealed } = session
   const position = results.length
   const card = cardById(deck, ids[position])
+  const special = deck.spanishVersion && card && spanishFace(card, revealed)
   document.title = deck.name + ' · Light'
   app.innerHTML = `
     <section class="study ${deck.color}">
@@ -331,14 +356,15 @@ function study(deck, practice) {
         <h1 dir="auto">${escapeHTML(deck.name)}</h1>
         ${card ? `<span>${position + 1} von ${ids.length}</span>` : ''}
       </div>
+      ${filterButton(deck, filter)}
       ${card ? `
         <progress value="${position + 1}" max="${ids.length}" aria-label="Lernfortschritt"></progress>
         <div class="flashcard" aria-live="polite">
           <div class="tag">${practice ? 'Freies Üben' : 'Fach ' + card.box}</div>
-          <div class="content">
+          ${special || `<div class="content">
             ${revealed ? `<p class="prompt" dir="auto">${escapeHTML(card.front)}</p>` : ''}
             <p class="face" dir="auto">${escapeHTML(revealed ? card.back : card.front)}</p>
-          </div>
+          </div>`}
           ${!revealed ? '<button data-act="reveal" class="flip" aria-label="Karte umdrehen"></button>' : ''}
         </div>
         <div class="answers">
@@ -356,10 +382,14 @@ function study(deck, practice) {
 function summary(deck) {
   const { results, practice } = session
   const missed = results.filter(result => !result.known).length
-  const due = dueCards(deck.cards).length
-  const next = deck.cards.map(card => card.due).sort()[0]
-  const nextText = due ? `${due} fällig` : `Nächste Wiederholung · ${dayLabel(next)}`
-  const title = practice ? 'Übung beendet' : due ? 'Runde beendet' : 'Für heute fertig'
+  const cards = selectedCards(deck.cards, filter)
+  const eligible = dueCards(cards)
+  const due = eligible.length
+  const next = cards.map(card => card.due).sort()[0]
+  const nextText = !due ? `Nächste Wiederholung · ${dayLabel(next)}` :
+    deck.spanishVersion ? spanishStatus(eligible) : `${due} fällig`
+  const title = practice ? 'Übung beendet' : due ? 'Runde beendet' :
+    filter.section === 'all' ? 'Für heute fertig' : 'Auswahl geschafft'
   return `
     <div class="summary" role="status">
       <span class="done">${icon('check', 34)}</span>
@@ -369,9 +399,10 @@ function summary(deck) {
     </div>
     <div class="answers">
       ${due ? `<button class="btn secondary" data-act="start" data-id="${deck.id}">Weiterlernen</button>`
-        : `<button class="btn secondary" data-act="practice" data-id="${deck.id}">${missed ? 'Fehler üben' : 'Alle üben'}</button>`}
+        : `<button class="btn secondary" data-act="practice" data-id="${deck.id}">${missed ? 'Fehler üben' : deck.spanishVersion && cards.length > roundSize ? 'Frei üben' : 'Alle üben'}</button>`}
       <button class="btn primary" data-act="home">Karteikästen${icon('arrow',18)}</button>
-    </div>`
+    </div>
+    ${missed && due ? `<button class="link wide" data-act="practice" data-id="${deck.id}">Fehler üben</button>` : ''}`
 }
 
 function refreshStudy() {
@@ -437,7 +468,7 @@ function settings() {
       const restored = parseData(await file.text())
       const n = restored.decks.length
       confirmAction('Sicherung laden?', `Die Sicherung enthält ${n} ${n === 1 ? 'Kasten' : 'Kästen'}. Sie ersetzt alle aktuellen Kästen und Lernstände in diesem Browser.`,
-        'Ersetzen', () => save(restored.decks))
+        'Ersetzen', () => save(addSpanishCards(restored.decks)))
     } catch {
       modal.close()
       notify('Diese Datei ist keine gültige Light-Sicherung.')
@@ -465,6 +496,7 @@ function changeScreen() {
   if (modal.open) modal.close()
   menu.hidePopover()
   session = null
+  listLimit = 36
   render()
   app.focus({ preventScroll: true })
   window.scrollTo(0, 0)
@@ -472,8 +504,9 @@ function changeScreen() {
 
 function render() {
   today = calendarDay()
-  const [page, id] = location.hash.slice(1).split('/')
+  const [page, id, section, inf, key] = location.hash.slice(1).split('/')
   const deck = deckById(id)
+  filter = deck?.spanishVersion ? selection(section, inf, key) : selection()
   if (deck && page === 'karten') return manage(deck)
   if (deck && ['lernen', 'ueben'].includes(page)) return study(deck, page === 'ueben')
   home()
@@ -513,7 +546,21 @@ document.addEventListener('click', event => {
       confirmAction('Kasten löschen?', `„${deck.name}“ und alle Karten darin werden dauerhaft gelöscht.`, 'Löschen',
         () => save(data.decks.filter(item => item.id !== id)))
       break
-    case 'manage': navigate('karten/' + id); break
+    case 'manage': openDeck('karten', deck); break
+    case 'more-cards':
+      listLimit += 36
+      render()
+      break
+    case 'filter': {
+      const managing = Boolean(app.querySelector('.manage'))
+      filterDialog(showDialog, deck, filter, managing, (chosen, free) => {
+        openDeck(managing ? 'karten' : free ? 'ueben' : 'lernen', deck, chosen)
+      })
+      break
+    }
+    case 'reference':
+      referenceDialog(showDialog, cardById(deckById(session.deckId), session.ids[session.results.length]))
+      break
     case 'new-card': cardForm(deck); break
     case 'edit-card': cardForm(deck, card); break
     case 'delete-card':
@@ -529,12 +576,12 @@ document.addEventListener('click', event => {
       })
       break
     case 'start':
-      if (deck.cards.length) navigate('lernen/' + id)
+      if (deck.cards.length) openDeck('lernen', deck)
       else cardForm(deck)
       break
     case 'practice': {
       const missed = session?.results.filter(item => !item.known).map(item => item.card) ?? []
-      navigate('ueben/' + id)
+      openDeck('ueben', deck)
       if (missed.length) {
         session.ids = shuffledIds(missed)
         refreshStudy()
